@@ -1,48 +1,43 @@
-#include <iostream>
-#include <string>
-class Student
-{
-public:
-	Student() {}
-	Student(std::string name, double age, int course) :name(name), age(age), course(course) {}
-	~Student() {}
+#include "SalariedEmployee.hpp"
+#include "SalariedCommisionEmployee.hpp"
 
-	std::string name;
-	double age;
-	int course;
-
-	void DoHomework() {};
-private:
-
-};
-
-class StudentHeadman final : public Student
-{
-public:
-	StudentHeadman(std::string name, double age, int course, bool tgAdminStatus) : Student(name, age, course)
-	{
-		this->tgAdminStatus = tgAdminStatus;
-	}
-	using Student::Student;
-
-
-	bool tgAdminStatus;
-	void CallTeacher() {}
-private:
-
-};
-
-
-
+//class Student
+//{
+//public:
+//	Student() {}
+//	Student(std::string name, double age, int course) :name(name), age(age), course(course) {}
+//	~Student() {}
+//
+//	std::string name;
+//	double age;
+//	int course;
+//
+//	void DoHomework() {};
+//private:
+//
+//};
+//
+//class StudentHeadman final : public Student
+//{
+//public:
+//	StudentHeadman(std::string name, double age, int course, bool tgAdminStatus) : Student(name, age, course)
+//	{
+//		this->tgAdminStatus = tgAdminStatus;
+//	}
+//	using Student::Student;
+//
+//
+//	bool tgAdminStatus;
+//	void CallTeacher() {}
+//private:
+//
+//};
 
 int main()
 {
-	Student a;
-	a.age = 10;
+	SalariedCommisionEmployee one("Skotina", 12000, 6000000, 0.1);
 
-	StudentHeadman b;
-	b.tgAdminStatus = true;
-
+	std::cout << one.toString();
 
 	return 0;
 }
